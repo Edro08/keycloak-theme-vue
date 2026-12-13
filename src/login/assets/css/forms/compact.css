@@ -5,22 +5,26 @@
 .kc-compact-card {
   width: 100%;
   max-width: 440px;
-  background: var(--card-bg);
+  background: rgba(11, 11, 15, 0.84);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: var(--radius-lg);
   overflow: hidden;
-  box-shadow: var(--shadow-card);
+  box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.9),
+              0 0 40px rgba(37, 99, 235, 0.07);
   margin: auto;
   transition: all 0.3s ease;
 }
 
 /* ---------------- Top Dark Header with Brand ---------------- */
 .kc-compact-dark-header {
-  background: var(--dark-header-gradient);
+  background: rgba(0, 0, 0, 0.55);
   padding: 1rem 1.5rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
 }
 
 .kc-header-brand {
@@ -149,14 +153,14 @@
   width: 34px;
   height: 34px;
   border-radius: var(--radius-full);
-  background: var(--color-white);
+  background: var(--surface-elevated);
   border: 1px solid var(--color-slate-200);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--primary-color);
+  color: var(--link-color);
   flex-shrink: 0;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  box-shadow: var(--shadow-sm);
 }
 
 .kc-idp-info {
@@ -207,13 +211,13 @@
   width: 44px;
   height: 44px;
   border-radius: var(--radius-full);
-  background: var(--color-white);
+  background: var(--surface-elevated);
   border: 1px solid var(--color-slate-200);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
-  color: var(--primary-color);
+  box-shadow: var(--shadow-sm);
+  color: var(--link-color);
 }
 
 .kc-node-label {
@@ -265,22 +269,22 @@
   align-items: center;
   gap: 0.9rem;
   padding: 0.9rem 1.15rem;
-  background-color: var(--color-white);
+  background-color: var(--surface-elevated);
   border: 1px solid var(--color-slate-200);
   border-radius: var(--radius-md);
   cursor: pointer;
   text-decoration: none;
   color: inherit;
   transition: all 0.15s ease;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  box-shadow: var(--shadow-sm);
   width: 100%;
   text-align: left;
 }
 
 .kc-auth-option-card:hover {
-  border-color: var(--primary-color);
-  background-color: var(--color-slate-50);
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
+  border-color: var(--primary-hover);
+  background-color: #181822;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.16);
   transform: translateY(-1px);
 }
 
@@ -331,14 +335,14 @@
   width: 64px;
   height: 64px;
   border-radius: var(--radius-full);
-  background-color: #fef2f2;
-  color: #ef4444;
+  background-color: var(--color-error-bg);
+  color: var(--color-error-icon);
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 0 auto 1.25rem auto;
-  border: 1px solid #fecaca;
-  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.12);
+  border: 1px solid var(--color-error-border);
+  box-shadow: 0 4px 14px rgba(239, 68, 68, 0.16);
 }
 
 .kc-btn-danger {
@@ -381,12 +385,12 @@
   height: 52px;
   border-radius: var(--radius-full);
   background: var(--primary-light);
-  color: var(--primary-color);
+  color: var(--link-color);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 0 0 4px #dbeafe;
+  box-shadow: 0 0 0 4px var(--primary-focus-ring);
 }
 
 .kc-webauthn-text-block {
@@ -513,11 +517,11 @@
   display: flex;
   gap: 0.6rem;
   padding: 0.75rem 0.85rem;
-  background: #eff6ff;
-  border: 1px solid #bfdbfe;
+  background: var(--color-info-bg);
+  border: 1px solid var(--color-info-border);
   border-radius: var(--radius-md);
   font-size: 0.78rem;
-  color: #1e40af;
+  color: var(--color-info-text);
   margin-bottom: 1.5rem;
   line-height: 1.4;
   text-align: left;
@@ -535,12 +539,12 @@
    Recovery Codes (Config & Input)
    ========================================================================== */
 .kc-codes-box {
-  background: var(--color-slate-900);
-  color: #e2e8f0;
+  background: var(--surface-oled);
+  color: var(--color-slate-800);
   border-radius: var(--radius-md);
   padding: 1.25rem;
   margin-bottom: 1rem;
-  border: 1px solid var(--color-slate-700);
+  border: 1px solid var(--color-slate-200);
 }
 
 .kc-codes-grid {
@@ -577,9 +581,9 @@
   flex: 1;
   padding: 0.55rem 0.85rem;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--color-slate-300);
-  background: white;
-  color: var(--color-slate-700);
+  border: 1px solid var(--color-slate-200);
+  background: var(--surface-elevated);
+  color: var(--color-slate-800);
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
@@ -591,8 +595,8 @@
 }
 
 .kc-action-btn:hover {
-  background: var(--color-slate-50);
-  border-color: var(--color-slate-400);
+  background: #181822;
+  border-color: var(--color-slate-300);
   color: var(--color-slate-900);
 }
 
@@ -620,7 +624,8 @@
 .kc-input-code {
   width: 100%;
   height: 48px;
-  border: 1.5px solid var(--color-slate-300);
+  background-color: var(--input-bg);
+  border: 1px solid var(--input-border);
   border-radius: var(--radius-sm);
   font-family: var(--font-mono, "JetBrains Mono", Consolas, monospace);
   font-size: 1.15rem;
@@ -633,8 +638,9 @@
 
 .kc-input-code:focus {
   outline: none;
-  border-color: var(--primary-color);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  background-color: var(--input-bg-focus);
+  border-color: var(--input-border-focus);
+  box-shadow: 0 0 0 3px var(--primary-focus-ring);
 }
 
 /* ==========================================================================
@@ -643,31 +649,33 @@
 .kc-input-device-code {
   width: 100%;
   height: 50px;
-  border: 1.5px solid var(--color-slate-300);
+  background-color: var(--input-bg);
+  border: 1px solid var(--input-border);
   border-radius: var(--radius-sm);
   font-family: var(--font-mono, "JetBrains Mono", Consolas, monospace);
   font-size: 1.35rem;
   font-weight: 700;
   letter-spacing: 0.2em;
   text-align: center;
-  color: var(--primary-color);
+  color: var(--link-color);
   text-transform: uppercase;
   transition: all 0.2s;
 }
 
 .kc-input-device-code:focus {
   outline: none;
-  border-color: var(--primary-color);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  background-color: var(--input-bg-focus);
+  border-color: var(--input-border-focus);
+  box-shadow: 0 0 0 3px var(--primary-focus-ring);
 }
 
 .kc-icon-circle-danger {
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  background: var(--danger-light, #fef2f2);
-  border: 1px solid #fecaca;
-  color: var(--danger-color, #ef4444);
+  background: var(--color-error-bg);
+  border: 1px solid var(--color-error-border);
+  color: var(--color-error-icon);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -680,12 +688,12 @@
 }
 
 .kc-warning-box {
-  background: #fef2f2;
-  border: 1px solid #fee2e2;
+  background: var(--color-error-bg);
+  border: 1px solid var(--color-error-border);
   border-radius: var(--radius-md);
   padding: 0.85rem 1rem;
   font-size: 0.82rem;
-  color: #991b1b;
+  color: var(--color-error-text);
   line-height: 1.45;
   text-align: left;
   margin-bottom: 1.5rem;
@@ -697,6 +705,6 @@
   width: 18px;
   height: 18px;
   flex-shrink: 0;
-  color: var(--danger-color, #ef4444);
+  color: var(--color-error-icon);
   margin-top: 1px;
 }

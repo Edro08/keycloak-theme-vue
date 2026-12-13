@@ -1,72 +1,79 @@
 /* ==========================================================================
-   Design Tokens & Variables (Zero 3rd-party dependencies / CSP Font-src compliant)
+   Design Tokens & Variables — Full OLED Dark Mode (CSP / Zero-dependency)
    ========================================================================== */
 :root {
+  color-scheme: dark;
   --font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  
-  /* Brand colors */
-  --primary-color: #2563eb;
-  --primary-hover: #1d4ed8;
-  --primary-active: #1e40af;
-  --primary-light: #eff6ff;
-  --primary-shadow: rgba(37, 99, 235, 0.25);
-  --primary-focus-ring: rgba(37, 99, 235, 0.15);
-  --primary-gradient: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
-  --dark-header-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
 
-  /* Base & Surfaces */
+  /* Brand & Accent */
+  --primary-color: #2563eb;
+  --primary-hover: #3b82f6;
+  --primary-active: #1d4ed8;
+  --primary-light: rgba(59, 130, 246, 0.14);
+  --primary-shadow: rgba(37, 99, 235, 0.35);
+  --primary-focus-ring: rgba(59, 130, 246, 0.22);
+  --primary-gradient: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+  --link-color: #60a5fa;
+  --link-hover: #93c5fd;
+  --dark-header-gradient: #000000;
+
+  /* OLED Surfaces */
   --color-white: #ffffff;
-  --bg-page: #f8fafc;
-  --card-bg: #ffffff;
-  --input-bg: #ffffff;
-  --input-border: #cbd5e1;
-  --input-border-focus: #2563eb;
+  --bg-page: #000000;
+  --surface-oled: #000000;
+  --card-bg: #0b0b0f;
+  --surface-elevated: #121218;
+  --input-bg: #111117;
+  --input-bg-focus: #15151d;
+  --input-border: #242430;
+  --input-border-hover: #363648;
+  --input-border-focus: #3b82f6;
 
   /* Status: Success */
-  --color-success: #16a34a;
-  --color-success-text: #166534;
-  --color-success-bg: #f0fdf4;
-  --color-success-border: #bbf7d0;
-  --color-success-icon: #10b981;
+  --color-success: #22c55e;
+  --color-success-text: #86efac;
+  --color-success-bg: rgba(34, 197, 94, 0.1);
+  --color-success-border: rgba(34, 197, 94, 0.28);
+  --color-success-icon: #4ade80;
 
   /* Status: Error */
-  --color-error: #dc2626;
-  --color-error-text: #b91c1c;
-  --color-error-bg: #fef2f2;
-  --color-error-border: #fecaca;
-  --color-error-icon: #ef4444;
+  --color-error: #ef4444;
+  --color-error-text: #fca5a5;
+  --color-error-bg: rgba(239, 68, 68, 0.1);
+  --color-error-border: rgba(239, 68, 68, 0.28);
+  --color-error-icon: #f87171;
 
   /* Status: Warning */
-  --color-warning: #d97706;
-  --color-warning-text: #b45309;
-  --color-warning-bg: #fffbeb;
-  --color-warning-border: #fde68a;
-  --color-warning-icon: #f59e0b;
+  --color-warning: #f59e0b;
+  --color-warning-text: #fcd34d;
+  --color-warning-bg: rgba(245, 158, 11, 0.1);
+  --color-warning-border: rgba(245, 158, 11, 0.28);
+  --color-warning-icon: #fbbf24;
 
   /* Status: Info */
-  --color-info: #2563eb;
-  --color-info-text: #1e40af;
-  --color-info-bg: #eff6ff;
-  --color-info-border: #bfdbfe;
-  --color-info-icon: #3b82f6;
+  --color-info: #3b82f6;
+  --color-info-text: #93c5fd;
+  --color-info-bg: rgba(59, 130, 246, 0.1);
+  --color-info-border: rgba(59, 130, 246, 0.28);
+  --color-info-icon: #60a5fa;
 
-  /* Neutrals (Slate) */
-  --color-slate-900: #0f172a;
-  --color-slate-800: #1e293b;
-  --color-slate-700: #334155;
-  --color-slate-600: #475569;
-  --color-slate-500: #64748b;
-  --color-slate-400: #94a3b8;
-  --color-slate-300: #cbd5e1;
-  --color-slate-200: #e2e8f0;
-  --color-slate-100: #f1f5f9;
-  --color-slate-50: #f8fafc;
+  /* Neutrals (Inverted for OLED Dark) */
+  --color-slate-900: #f8fafc;
+  --color-slate-800: #e2e8f0;
+  --color-slate-700: #cbd5e1;
+  --color-slate-600: #94a3b8;
+  --color-slate-500: #71717a;
+  --color-slate-400: #52525b;
+  --color-slate-300: #3f3f46;
+  --color-slate-200: #22222c;
+  --color-slate-100: #16161e;
+  --color-slate-50: #101016;
 
   /* Shadows */
-  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.04);
-  --shadow-lg: 0 10px 25px -5px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(15, 23, 42, 0.05);
-  --shadow-card: 0 20px 40px -15px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(15, 23, 42, 0.06);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 14px 32px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --shadow-card: 0 28px 60px -15px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.08);
 
   /* Dimensions & Radii */
   --radius-full: 9999px;
@@ -98,13 +105,14 @@ body {
    Main Layout Container & Grids
    ========================================================================== */
 .kc-main {
+  position: relative;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   padding: 1.5rem;
-  background: radial-gradient(circle at 10% 20%, #eef2ff 0%, #f8fafc 90%);
+  background: #000000;
 }
 
 /* Collapse empty header/footer */

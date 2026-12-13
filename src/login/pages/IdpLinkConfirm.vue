@@ -184,13 +184,13 @@
 
         <!-- Sent to email address highlight -->
         <div class="kc-highlight-email-box" style="background-color: var(--color-slate-50); border: 1px solid var(--color-slate-200); border-radius: var(--radius-sm); padding: 0.85rem 1rem; margin-bottom: 1.25rem; font-size: 0.82rem; color: var(--color-slate-700);">
-          <span style="display: block; font-size: 0.72rem; color: var(--color-slate-500); margin-bottom: 0.2rem;">Enviado a:</span>
+          <span style="display: block; font-size: 0.72rem; color: var(--color-slate-500); margin-bottom: 0.2rem;">{{ textsEmail.sentTo || 'Enviado a:' }}</span>
           <strong style="color: var(--color-slate-900);">{{ targetEmail }}</strong>
         </div>
 
         <!-- Help box -->
-        <div class="kc-help-box" style="background-color: var(--primary-light); border: 1px solid #bfdbfe; border-radius: var(--radius-sm); padding: 0.85rem 1rem; margin-bottom: 1.25rem; font-size: 0.78rem; color: var(--color-slate-700); line-height: 1.45;">
-          <strong style="color: var(--primary-hover); display: block; margin-bottom: 0.2rem;">{{ textsEmail.helpBold || '¿No recibiste el correo?' }}</strong>
+        <div class="kc-help-box" style="background-color: var(--color-info-bg); border: 1px solid var(--color-info-border); border-radius: var(--radius-sm); padding: 0.85rem 1rem; margin-bottom: 1.25rem; font-size: 0.78rem; color: var(--color-slate-700); line-height: 1.45;">
+          <strong style="color: var(--link-color); display: block; margin-bottom: 0.2rem;">{{ textsEmail.helpBold || '¿No recibiste el correo?' }}</strong>
           <span>{{ textsEmail.helpText || 'Revisa tu carpeta de spam o correo no deseado. Si aún no llega, puedes solicitar un nuevo reenvío.' }}</span>
         </div>
 

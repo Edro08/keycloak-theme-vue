@@ -16,11 +16,11 @@
     "deploy": "pnpm run build && docker cp ./dist/keycloak-theme keycloak:/opt/keycloak/themes/"
   },
   "dependencies": {
-    "vue": "^3.5.46"
+    "vue": "^3.5.47"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^6.0.11",
-    "vite": "^8.4.0",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "vite": "^8.4.2",
     "vite-plugin-vue-devtools": "^8.2.1"
   }
 }

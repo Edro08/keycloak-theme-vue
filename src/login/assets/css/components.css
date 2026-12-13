@@ -66,14 +66,19 @@
 }
 
 .kc-input-with-icon:hover {
-  border-color: var(--color-slate-400);
+  border-color: var(--input-border-hover);
 }
 
 .kc-input-with-icon:focus {
   outline: none;
-  background-color: var(--color-white);
+  background-color: var(--input-bg-focus);
   border-color: var(--input-border-focus);
   box-shadow: 0 0 0 3px var(--primary-focus-ring);
+}
+
+.kc-input-with-icon::placeholder,
+.input::placeholder {
+  color: var(--color-slate-400);
 }
 
 .input {
@@ -267,11 +272,15 @@
 }
 
 .kc-btn-dark {
-  background-color: var(--color-slate-900) !important;
+  background-color: var(--surface-elevated) !important;
+  color: var(--color-slate-900) !important;
+  border: 1px solid var(--color-slate-300) !important;
+  box-shadow: var(--shadow-sm) !important;
 }
 
 .kc-btn-dark:hover {
-  background-color: var(--color-slate-800) !important;
+  background-color: #1c1c28 !important;
+  border-color: var(--color-slate-400) !important;
 }
 
 .kc-btn-row {
@@ -532,13 +541,13 @@
 .kc-forgot-link {
   font-size: 0.76rem;
   font-weight: 600;
-  color: var(--primary-color);
+  color: var(--link-color);
   text-decoration: none;
   transition: color 0.15s ease;
 }
 
 .kc-forgot-link:hover {
-  color: var(--primary-hover);
+  color: var(--link-hover);
   text-decoration: underline;
 }
 
@@ -553,14 +562,26 @@
   gap: 0.4rem;
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--primary-color);
+  color: var(--link-color);
   text-decoration: none;
   cursor: pointer;
   transition: color 0.15s ease;
 }
 
 .kc-back-link:hover {
-  color: var(--primary-hover);
+  color: var(--link-hover);
+  text-decoration: underline;
+}
+
+.kc-link {
+  font-weight: 600;
+  color: var(--link-color) !important;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.kc-link:hover {
+  color: var(--link-hover) !important;
   text-decoration: underline;
 }
 
@@ -591,15 +612,51 @@
   text-decoration: underline;
 }
 
-/* ---------------- Top Bar & Language Selector ---------------- */
+/* ---------------- Card Shell & In-Card Language Selector ---------------- */
+.kc-card-shell {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 440px;
+  margin: auto;
+}
+
+.kc-card-shell:has(.kc-auth-card) {
+  max-width: 456px;
+}
+
+.kc-card-shell:has(.kc-totp-card) {
+  max-width: 480px;
+}
+
+.kc-card-shell:has(.kc-card-wide) {
+  max-width: 520px;
+}
+
 .kc-top-bar {
   position: absolute;
-  top: 1.25rem;
-  right: 1.5rem;
-  z-index: 50;
+  top: 1.7rem;
+  right: 2.25rem;
+  z-index: 20;
   display: flex;
   align-items: center;
   justify-content: flex-end;
+}
+
+.kc-card-shell:has(.kc-compact-card) .kc-top-bar {
+  top: 0.85rem;
+  right: 1rem;
+}
+
+@media (max-width: 768px) {
+  .kc-card-shell:has(.kc-auth-card) {
+    max-width: 440px;
+  }
+
+  .kc-card-shell:has(.kc-auth-card) .kc-top-bar {
+    top: 1.35rem;
+    right: 1.5rem;
+  }
 }
 
 .kc-locale-switcher {
@@ -611,12 +668,33 @@
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  background: var(--card-bg);
-  padding: 0.25rem 0.35rem 0.25rem 0.65rem;
+  background: var(--surface-elevated);
+  padding: 0.25rem 0.3rem 0.25rem 0.6rem;
   border-radius: var(--radius-full);
   border: 1px solid var(--color-slate-200);
   box-shadow: var(--shadow-sm);
   backdrop-filter: blur(8px);
+}
+
+.kc-locale-pills-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  align-items: center;
+}
+
+.kc-locale-slider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--primary-color);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 0;
 }
 
 .kc-globe-icon {
@@ -628,25 +706,25 @@
 }
 
 .kc-locale-pill-btn {
+  position: relative;
+  z-index: 1;
   font-size: 0.72rem;
   font-weight: 700;
-  padding: 0.2rem 0.55rem;
+  padding: 0.22rem 0.55rem;
   border-radius: var(--radius-full);
   color: var(--color-slate-500);
   text-decoration: none;
-  transition: all 0.15s ease;
+  text-align: center;
+  transition: color 0.18s ease, transform 0.14s ease;
   line-height: 1.2;
 }
 
-.kc-locale-pill-btn:hover {
+.kc-locale-pill-btn:hover:not(.is-active) {
   color: var(--color-slate-900);
-  background: var(--color-slate-100);
 }
 
 .kc-locale-pill-btn.is-active {
-  background: var(--primary-color);
   color: var(--color-white);
-  box-shadow: var(--shadow-sm);
 }
 
 .kc-locale-dropdown-wrapper {

@@ -1,20 +1,27 @@
 {
   "brand": {
-    "pitchTitle": "Unified & Secure Access",
-    "pitchDesc": "Centralized platform for corporate authentication and identity management.",
-    "trustText": "Identity protection and secure sessions"
+    "pitchTitle": "Simple & secure access",
+    "pitchDesc": "Sign in to continue to your apps and services from one place.",
+    "trustText": "Protected authentication"
+  },
+  "common": {
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "loading": "Processing..."
   },
   "pages": {
     "login": {
       "title": "Sign in to your account",
       "subtitle": "Enter your credentials to access your account",
       "usernameLabel": "Username or Email",
-      "usernamePlaceholder": "name@company.com",
+      "usernamePlaceholder": "you@example.com",
       "passwordLabel": "Password",
       "passwordPlaceholder": "••••••••",
       "forgotPassword": "Forgot your password?",
       "rememberMe": "Remember me",
       "submitButton": "Sign in",
+      "socialDivider": "Or continue with",
+      "socialLoginPrefix": "Sign in with",
       "noAccount": "Don't have an account?",
       "registerLink": "Sign up"
     },
@@ -26,7 +33,7 @@
       "lastNameLabel": "Last name",
       "lastNamePlaceholder": "Doe",
       "emailLabel": "Email address",
-      "emailPlaceholder": "john.doe@company.com",
+      "emailPlaceholder": "john.doe@example.com",
       "usernameLabel": "Username",
       "usernamePlaceholder": "johndoe",
       "passwordLabel": "Password",
@@ -42,7 +49,7 @@
       "title": "Reset password",
       "subtitle": "Enter your registered username or email to receive reset instructions.",
       "usernameLabel": "Username or Email",
-      "usernamePlaceholder": "name@company.com",
+      "usernamePlaceholder": "you@example.com",
       "infoMessage": {
         "duplicateEmailsAllowed": "Enter your username and we will send you instructions to reset your password.",
         "default": "Enter your username or email and we will send you instructions to reset your password."
@@ -71,7 +78,7 @@
       "lastNameLabel": "Last name",
       "lastNamePlaceholder": "Doe",
       "emailLabel": "Email address",
-      "emailPlaceholder": "john.doe@company.com",
+      "emailPlaceholder": "john.doe@example.com",
       "usernameLabel": "Username",
       "usernamePlaceholder": "johndoe",
       "submitButton": "Save and continue",

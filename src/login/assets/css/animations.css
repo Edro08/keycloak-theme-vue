@@ -1,0 +1,431 @@
+/* ==========================================================================
+   Keycloak Vue Theme - Corporate Motion & Micro-interactions (Pure CSS)
+   Style: Restrained, GPU-accelerated (transform/opacity), zero dependencies
+   ========================================================================== */
+
+/* Smooth locale switch: keep card locked in place, only crossfade translated text */
+@keyframes kc-text-crossfade {
+  from {
+    opacity: 0.72;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Smooth flow switch (Login <-> Register <-> Reset Password): lock card & brand, glide form */
+@keyframes kc-form-swap {
+  from {
+    opacity: 0.35;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes kc-form-swap-back {
+  from {
+    opacity: 0.35;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.kc-card-shell.is-locale-switch,
+.kc-card-shell.is-locale-switch .kc-brand-header,
+.kc-card-shell.is-locale-switch .kc-split-form > *,
+.kc-card-shell.is-locale-switch .kc-compact-body > *,
+.kc-card-shell.is-flow-switch,
+.kc-card-shell.is-flow-switch .kc-brand-header,
+.kc-card-shell.is-flow-switch .kc-split-form > *,
+.kc-card-shell.is-flow-switch .kc-compact-body > * {
+  animation: none !important;
+}
+
+.kc-card-shell.is-locale-switch .kc-split-form,
+.kc-card-shell.is-locale-switch .kc-brand-pitch,
+.kc-card-shell.is-locale-switch .kc-compact-body {
+  animation: kc-text-crossfade 0.2s ease-out both !important;
+}
+
+.kc-card-shell.is-flow-switch .kc-split-form,
+.kc-card-shell.is-flow-switch .kc-compact-body {
+  animation: kc-form-swap 0.24s cubic-bezier(0.16, 1, 0.3, 1) both !important;
+}
+
+.kc-card-shell.is-flow-back .kc-split-form,
+.kc-card-shell.is-flow-back .kc-compact-body {
+  animation: kc-form-swap-back 0.24s cubic-bezier(0.16, 1, 0.3, 1) both !important;
+}
+
+.kc-card-shell.is-flow-switch .kc-brand-pitch {
+  animation: kc-text-crossfade 0.22s ease-out both !important;
+}
+
+/* ---------------- Keyframes ---------------- */
+@keyframes kc-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes kc-stagger-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes kc-aurora-1 {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.78;
+  }
+  50% {
+    transform: translate(28px, 22px) scale(1.14);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-10px, 34px) scale(0.96);
+    opacity: 0.85;
+  }
+}
+
+@keyframes kc-aurora-2 {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate(-26px, -20px) scale(1.16);
+    opacity: 0.98;
+  }
+  100% {
+    transform: translate(12px, -28px) scale(0.94);
+    opacity: 0.8;
+  }
+}
+
+@keyframes kc-badge-glow {
+  0%, 100% {
+    box-shadow: 0 6px 16px rgba(59, 130, 246, 0.38);
+  }
+  50% {
+    box-shadow: 0 8px 24px rgba(99, 102, 241, 0.58);
+  }
+}
+
+@keyframes kc-error-shake {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  15% {
+    opacity: 1;
+    transform: translateX(-6px);
+  }
+  32% {
+    transform: translateX(5px);
+  }
+  48% {
+    transform: translateX(-4px);
+  }
+  65% {
+    transform: translateX(3px);
+  }
+  82% {
+    transform: translateX(-1px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes kc-alert-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes kc-check-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+@keyframes kc-pixel-twinkle {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.85; }
+}
+
+@keyframes kc-comet-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(40px, -40px, 0);
+  }
+  4% {
+    opacity: 0.95;
+  }
+  16% {
+    opacity: 0.85;
+  }
+  24% {
+    opacity: 0;
+    transform: translate3d(-240px, 240px, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-240px, 240px, 0);
+  }
+}
+
+/* ---------------- 1. Card & Content Entrance ---------------- */
+.kc-card-shell {
+  animation: kc-card-enter 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.kc-brand-header {
+  animation: kc-stagger-in 0.44s cubic-bezier(0.16, 1, 0.3, 1) 0.06s backwards;
+}
+
+.kc-brand-pitch {
+  animation: kc-stagger-in 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.14s backwards;
+}
+
+/* Snappy stagger for form elements (never delays typing) */
+.kc-split-form > *,
+.kc-compact-body > * {
+  animation: kc-stagger-in 0.34s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.kc-split-form > *:nth-child(1),
+.kc-compact-body > *:nth-child(1) { animation-delay: 0.04s; }
+.kc-split-form > *:nth-child(2),
+.kc-compact-body > *:nth-child(2) { animation-delay: 0.075s; }
+.kc-split-form > *:nth-child(3),
+.kc-compact-body > *:nth-child(3) { animation-delay: 0.11s; }
+.kc-split-form > *:nth-child(4),
+.kc-compact-body > *:nth-child(4) { animation-delay: 0.145s; }
+.kc-split-form > *:nth-child(5),
+.kc-compact-body > *:nth-child(5) { animation-delay: 0.18s; }
+.kc-split-form > *:nth-child(6),
+.kc-compact-body > *:nth-child(6) { animation-delay: 0.215s; }
+.kc-split-form > *:nth-child(7),
+.kc-compact-body > *:nth-child(7) { animation-delay: 0.25s; }
+.kc-split-form > *:nth-child(n+8),
+.kc-compact-body > *:nth-child(n+8) { animation-delay: 0.28s; }
+
+/* ---------------- 2. Ambient Dark Brand Panel ---------------- */
+.kc-brand-glow-1 {
+  will-change: transform, opacity;
+  animation: kc-aurora-1 14s ease-in-out infinite alternate;
+}
+
+.kc-brand-glow-2 {
+  will-change: transform, opacity;
+  animation: kc-aurora-2 17s ease-in-out infinite alternate;
+}
+
+.kc-brand-badge {
+  animation: kc-badge-glow 6s ease-in-out infinite;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kc-brand-header:hover .kc-brand-badge {
+  transform: translateY(-1px) scale(1.04);
+}
+
+/* ---------------- 3. Form Micro-interactions ---------------- */
+.kc-input-leading-icon {
+  transition: color 0.18s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kc-input-wrapper:focus-within .kc-input-leading-icon {
+  color: var(--primary-color);
+  transform: scale(1.06);
+}
+
+.kc-input-with-icon,
+.input {
+  transition: border-color 0.18s ease, box-shadow 0.2s ease, background-color 0.18s ease;
+}
+
+/* Password Eye Toggle */
+.kc-password-toggle-btn {
+  transition: color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+}
+
+.kc-password-toggle-btn:hover {
+  background-color: var(--color-slate-100);
+}
+
+.kc-password-toggle-btn:active {
+  transform: translateY(-50%) scale(0.9);
+}
+
+.kc-icon-pop-enter-active,
+.kc-icon-pop-leave-active {
+  transition: opacity 0.12s ease, transform 0.14s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kc-icon-pop-enter-from {
+  opacity: 0;
+  transform: scale(0.75) rotate(-8deg);
+}
+
+.kc-icon-pop-leave-to {
+  opacity: 0;
+  transform: scale(0.75) rotate(8deg);
+}
+
+/* Checkbox Spring Pop */
+.kc-checkbox-label input[type="checkbox"] {
+  transition: transform 0.15s ease;
+}
+
+.kc-checkbox-label input[type="checkbox"]:checked {
+  animation: kc-check-pop 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Primary Button: Subtle Shimmer + Tactile Lift/Press */
+.kc-submit-btn,
+.button {
+  position: relative;
+  overflow: hidden;
+  transition: background-color 0.18s ease, transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+}
+
+.kc-submit-btn::after,
+.button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.kc-submit-btn:hover:not(:disabled)::after,
+.button:hover:not(:disabled)::after {
+  transform: translateX(120%);
+}
+
+.kc-submit-btn:hover:not(:disabled),
+.button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.kc-submit-btn:active:not(:disabled),
+.button:active:not(:disabled) {
+  transform: translateY(1px) scale(0.99);
+}
+
+/* Social Login Buttons */
+.kc-social-btn {
+  transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.2s ease, transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kc-social-btn:hover {
+  transform: translateY(-1px);
+}
+
+.kc-social-btn:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.kc-social-icon {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kc-social-btn:hover .kc-social-icon {
+  transform: scale(1.08);
+}
+
+/* Back Link Arrow Nudge */
+.kc-arrow-icon {
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kc-back-link:hover .kc-arrow-icon {
+  transform: translateX(-3px);
+}
+
+/* Language Switcher Pill Tactile Feel */
+.kc-locale-pill-btn {
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.14s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s ease;
+}
+
+.kc-locale-pill-btn:active {
+  transform: scale(0.94);
+}
+
+/* ---------------- 4. Error & Status Alert Feedback ---------------- */
+.kc-error-card,
+.kc-error {
+  animation: kc-error-shake 0.44s cubic-bezier(0.36, 0.07, 0.19, 0.97) both !important;
+}
+
+.kc-info-card,
+.kc-success-card {
+  animation: kc-alert-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) both !important;
+}
+
+/* ---------------- 5. Accessibility: Reduced Motion ---------------- */
+@media (prefers-reduced-motion: reduce) {
+  .kc-card-shell,
+  .kc-brand-header,
+  .kc-brand-pitch,
+  .kc-split-form > *,
+  .kc-compact-body > *,
+  .kc-brand-glow-1,
+  .kc-brand-glow-2,
+  .kc-sky-glow-1,
+  .kc-sky-glow-2,
+  .kc-sky-star,
+  .kc-sky-cross,
+  .kc-sky-comet,
+  .kc-brand-badge,
+  .kc-px,
+  .kc-error-card,
+  .kc-error,
+  .kc-info-card,
+  .kc-success-card,
+  .kc-checkbox-label input[type="checkbox"]:checked {
+    animation: none !important;
+  }
+
+  .kc-submit-btn::after,
+  .button::after {
+    display: none;
+  }
+
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
