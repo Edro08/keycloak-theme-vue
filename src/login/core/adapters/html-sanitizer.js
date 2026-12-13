@@ -28,11 +28,12 @@ export function sanitizeHtml(rawHtml) {
           continue;
         }
 
-        // 2. Remove all attributes except explicitly safe ones
+        // 2. First strip all disallowed attributes, tracking safe anchor href
+        let safeHref = null;
         const attrs = Array.from(child.attributes);
         for (const attr of attrs) {
           const name = attr.name.toLowerCase();
-          const val = attr.value.trim().toLowerCase();
+          const rawVal = attr.value.trim();
 
           // Reject any inline event handlers (onerror, onload, onclick, etc.)
           if (name.startsWith('on')) {
@@ -42,10 +43,9 @@ export function sanitizeHtml(rawHtml) {
 
           if (child.tagName === 'A' && name === 'href') {
             try {
-              const url = new URL(val, window.location.origin);
+              const url = new URL(rawVal, window.location.origin);
               if (ALLOWED_SCHEMES.includes(url.protocol)) {
-                child.setAttribute('target', '_blank');
-                child.setAttribute('rel', 'noopener noreferrer');
+                safeHref = url.href;
               } else {
                 child.removeAttribute(attr.name);
               }
@@ -56,9 +56,16 @@ export function sanitizeHtml(rawHtml) {
             // Keep safe CSS classes
             continue;
           } else {
-            // Discard style, id, target, or any other attribute
+            // Discard style, id, target, rel, or any other attribute
             child.removeAttribute(attr.name);
           }
+        }
+
+        // 3. Apply safe anchor attributes AFTER stripping so they can never be removed by loop order
+        if (child.tagName === 'A' && safeHref) {
+          child.setAttribute('href', safeHref);
+          child.setAttribute('target', '_blank');
+          child.setAttribute('rel', 'noopener noreferrer');
         }
 
         // Recursively clean descendants

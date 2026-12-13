@@ -27,7 +27,7 @@
   import Footer from "@/login/components/layout/Footer.vue";
   import NightSkyBackground from "@/login/components/layout/NightSkyBackground.vue";
 
-  const { urls, config } = useKeycloakContext();
+  const { pageId, urls, config } = useKeycloakContext();
   const i18nLoaded = ref(false);
   const transitionMode = ref(null); // 'locale' | 'flow' | null
 
@@ -63,7 +63,6 @@
     }
   };
 
-  const pageId = window.kc_context?.pageId;
   const currentAction = urls.loginAction || '';
   const formMap = config.actions || {};
   const executionMap = config.executionActions || {};

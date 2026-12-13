@@ -3,19 +3,14 @@
   import { useKeycloakContext, safeUrl } from '@/login/core/adapters/kc-ctx';
   import Button from "@/login/components/ui/Button.vue";
 
-  const { urls, realm, config } = useKeycloakContext();
+  const { urls, realm, client, message, actionUri, pageRedirectUri: rawPageRedirectUri, requiredActions, config } = useKeycloakContext();
   
   const texts = config.pages?.requiredAction || {};
-  const rawActionUri = window.kc_context?.actionUri || '';
-  const actionUri = safeUrl(rawActionUri ? rawActionUri.replace(/&amp;/g, '&') : '', '');
-  const requiredActions = window.kc_context?.requiredActions || [];
-  
-  const rawRedirectUri = window.kc_context?.pageRedirectUri || window.kc_context?.client?.baseUrl || '';
-  const pageRedirectUri = safeUrl(rawRedirectUri ? rawRedirectUri.replace(/&amp;/g, '&') : '', '');
+  const pageRedirectUri = rawPageRedirectUri || client.baseUrl || '';
 
-  const messageType = (window.kc_context?.message?.type || '').toLowerCase();
-  const messageSummary = window.kc_context?.message?.summary || '';
-  const messageHeader = window.kc_context?.message?.header || '';
+  const messageType = (message.type || '').toLowerCase();
+  const messageSummary = message.summary || '';
+  const messageHeader = message.header || '';
 
   // 1. Pending required action (with actionUri and remaining actions)
   const hasPendingAction = computed(() => {
