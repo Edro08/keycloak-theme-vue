@@ -5,8 +5,8 @@
   const { urls, realm, config } = useKeycloakContext();
   const texts = config.pages?.pageExpired || {};
   
-  // URLs for restart
-  const loginRestartUrl = window.kc_context?.urls?.loginRestartFlowUrl || urls.login || '/';
+  // URLs for restart (sanitized via kc-ctx)
+  const loginRestartUrl = urls.loginRestartFlowUrl || urls.login || '/';
 
   const restartLogin = () => {
     window.location.href = loginRestartUrl;

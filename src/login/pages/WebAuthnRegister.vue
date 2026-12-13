@@ -45,12 +45,17 @@
       return;
     }
 
+    if (!webauthn?.challenge || !webauthn?.userId) {
+      localError.value = texts.errorMissingChallenge || 'No se recibió un desafío criptográfico válido del servidor. Recarga la página e inténtalo de nuevo.';
+      return;
+    }
+
     isSubmitting.value = true;
 
     try {
-      // Build PublicKeyCredentialCreationOptions from Keycloak context
-      const challengeBuf = webauthn?.challenge ? base64UrlToBuffer(webauthn.challenge) : new Uint8Array(32).buffer;
-      const userHandleBuf = webauthn?.userId ? base64UrlToBuffer(webauthn.userId) : new TextEncoder().encode(webauthn?.username || 'user');
+      // Build PublicKeyCredentialCreationOptions from Keycloak context (fail-closed)
+      const challengeBuf = base64UrlToBuffer(webauthn.challenge);
+      const userHandleBuf = base64UrlToBuffer(webauthn.userId);
 
       const publicKey = {
         challenge: challengeBuf,

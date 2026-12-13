@@ -1,6 +1,6 @@
 <script setup>
   import { ref, computed, onMounted } from 'vue';
-  import { useKeycloakContext } from '@/login/core/adapters/kc-ctx';
+  import { useKeycloakContext, clearSensitiveContext } from '@/login/core/adapters/kc-ctx';
 
   const { realm, urls, recoveryCodesConfig, config } = useKeycloakContext();
   const texts = computed(() => config.pages?.recoveryCodesConfig || {});
@@ -12,11 +12,9 @@
   const isConfirmed = ref(false);
   const copySuccess = ref(false);
 
-  // Memory hygiene: clean sensitive backup codes from global window once stored in component state
+  // Memory hygiene: scrub sensitive backup codes from private context once stored in component state
   onMounted(() => {
-    if (window.kc_context?.recoveryCodesConfig) {
-      try { delete window.kc_context.recoveryCodesConfig; } catch (_) {}
-    }
+    clearSensitiveContext('recoveryCodesConfig');
   });
 
   // Format code into 4-char groups (e.g. 8492-1049)

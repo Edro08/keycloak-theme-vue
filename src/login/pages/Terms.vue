@@ -26,9 +26,8 @@
 
   // Safely sanitize terms content before rendering with v-html
   const termsContent = computed(() => {
-    const raw = rawTermsText || window.kc_context?.termsText;
-    if (raw && raw !== 'termsText' && raw.trim() !== '') {
-      return sanitizeHtml(raw);
+    if (rawTermsText && rawTermsText !== 'termsText' && rawTermsText.trim() !== '') {
+      return sanitizeHtml(rawTermsText);
     }
     return sanitizeHtml(defaultLabTerms);
   });

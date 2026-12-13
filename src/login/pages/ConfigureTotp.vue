@@ -1,25 +1,22 @@
 <script setup>
   import { ref, onMounted } from 'vue';
-  import { useKeycloakContext } from '@/login/core/adapters/kc-ctx';
+  import { useKeycloakContext, clearSensitiveContext } from '@/login/core/adapters/kc-ctx';
   import { useFormSubmit } from '@/login/core/adapters/form-submit';
   import Button from "@/login/components/ui/Button.vue";
 
-  const { message, urls, realm, config } = useKeycloakContext();
+  const { message, urls, realm, totp, mode, config } = useKeycloakContext();
   const { submitKCForm } = useFormSubmit();
 
   const texts = config.pages?.configureTotp || {};
 
-  const totpData = window.kc_context?.totp || {};
-  const totpSecretQrCode = totpData.totpSecretQrCode || '';
-  const totpSecretEncoded = totpData.totpSecretEncoded || '';
-  const totpSecret = totpData.totpSecret || '';
-  const rawMode = window.kc_context?.mode || 'barcode';
+  const totpSecretQrCode = totp.totpSecretQrCode || '';
+  const totpSecretEncoded = totp.totpSecretEncoded || '';
+  const totpSecret = totp.totpSecret || '';
+  const rawMode = mode || 'barcode';
 
-  // Memory hygiene: clean sensitive TOTP secret from global window once read into component
+  // Memory hygiene: scrub sensitive TOTP secret from private context once read into component
   onMounted(() => {
-    if (window.kc_context?.totp) {
-      try { delete window.kc_context.totp; } catch (_) {}
-    }
+    clearSensitiveContext('totp');
   });
 
   const otpCode = ref('');

@@ -1,24 +1,32 @@
 /**
  * Adapter for handling Keycloak form submissions.
- * Creates a hidden form and submits it to the specified action URL.
+ * Validates the target action URL (same-origin) before creating and submitting a hidden form.
  */
+import { safeUrl } from '@/login/core/adapters/kc-ctx';
+
 export function useFormSubmit() {
-    const submitKCForm = ({ action, method, fields }) => {
-        const form = document.createElement('form');
-        form.method = method;
-        form.action = action;
+  const submitKCForm = ({ action, method, fields }) => {
+    const validatedAction = safeUrl(action, '');
+    if (!validatedAction) {
+      console.error('[form-submit] Refusing to submit form to invalid or off-origin action URL');
+      return;
+    }
 
-        Object.entries(fields).forEach(([name, value]) => {
-            const input = document.createElement('input');
-            input.type = 'hidden';
-            input.name = name;
-            input.value = value;
-            form.appendChild(input);
-        });
+    const form = document.createElement('form');
+    form.method = method;
+    form.action = validatedAction;
 
-        document.body.appendChild(form);
-        form.submit();
-    };
+    Object.entries(fields).forEach(([name, value]) => {
+      const input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = name;
+      input.value = value;
+      form.appendChild(input);
+    });
 
-    return { submitKCForm };
+    document.body.appendChild(form);
+    form.submit();
+  };
+
+  return { submitKCForm };
 }

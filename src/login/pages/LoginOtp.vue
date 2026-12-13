@@ -4,14 +4,13 @@
   import { useFormSubmit } from '@/login/core/adapters/form-submit';
   import Button from "@/login/components/ui/Button.vue";
 
-  const { message, urls, realm, config } = useKeycloakContext();
+  const { message, urls, realm, otpLogin, config } = useKeycloakContext();
   const { submitKCForm } = useFormSubmit();
 
   const texts = config.pages?.loginOtp || {};
 
-  const otpLoginData = window.kc_context?.otpLogin || {};
-  const credentials = otpLoginData.userOtpCredentials || [];
-  const selectedCredentialId = ref(otpLoginData.selectedCredentialId || (credentials[0]?.id || ''));
+  const credentials = otpLogin.userOtpCredentials || [];
+  const selectedCredentialId = ref(otpLogin.selectedCredentialId || (credentials[0]?.id || ''));
 
   const otpCode = ref('');
   const isSubmitting = ref(false);

@@ -3,11 +3,11 @@
   import { useKeycloakContext, safeUrl } from '@/login/core/adapters/kc-ctx';
   import Button from "@/login/components/ui/Button.vue";
 
-  const { message, urls, realm, config } = useKeycloakContext();
+  const { pageId, message, urls, realm, client, config } = useKeycloakContext();
   
   const texts = config.pages?.error || {};
-  const clientBaseUrl = safeUrl(window.kc_context?.client?.baseUrl, urls.login || '/');
-  const loginRestartUrl = safeUrl(urls.loginRestartFlowUrl, urls.login || '/');
+  const clientBaseUrl = client.baseUrl || urls.login || '/';
+  const loginRestartUrl = urls.loginRestartFlowUrl || urls.login || '/';
 
   // Check if message indicates expiration
   const isExpired = computed(() => {
@@ -23,7 +23,7 @@
 
   // Login session / idle page expired
   const isSessionExpired = computed(() => {
-    return (isExpired.value && !isActionTokenExpired.value) || window.kc_context?.pageId === 'page-expired';
+    return (isExpired.value && !isActionTokenExpired.value) || pageId === 'page-expired';
   });
 
   // Check if it's a redirect / client configuration error
