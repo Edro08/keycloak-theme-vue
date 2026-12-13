@@ -2,6 +2,7 @@
   import { ref, computed } from 'vue';
   import InputField from '@/login/components/ui/InputField.vue';
   import Button from "@/login/components/ui/Button.vue";
+  import BrandPanel from '@/login/components/layout/BrandPanel.vue';
   import { useFormSubmit } from '@/login/core/adapters/form-submit';
   import { useKeycloakContext } from '@/login/core/adapters/kc-ctx';
 
@@ -10,7 +11,6 @@
   
   // Get texts from i18n
   const texts = config.pages?.resetPassword || {};
-  const brand = config.brand || {};
   
   // Determine the label based on realm configuration
   const usernameLabel = !realm.loginWithEmailAllowed 
@@ -40,41 +40,12 @@
       }
     });
   };
-
-  const goBackToLogin = () => {
-    window.location.href = urls.login || '/';
-  };
 </script>
 
 <template>
-  <div class="kc-split-card">
-    
-    <!-- Brand Column -->
-    <div class="kc-split-brand">
-      <div class="kc-brand-glow-1"></div>
-      <div class="kc-brand-glow-2"></div>
-
-      <div class="kc-brand-content">
-        <div class="kc-brand-header">
-          <div class="kc-brand-badge">
-            <svg class="kc-brand-svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-            </svg>
-          </div>
-          <span class="kc-brand-title">{{ realm.name || 'Keycloak Auth' }}</span>
-        </div>
-
-        <div class="kc-brand-pitch">
-          <h2 class="kc-brand-pitch-title">{{ brand.pitchTitle || 'Acceso Unificado & Seguro' }}</h2>
-          <p class="kc-brand-pitch-desc">
-            {{ brand.pitchDesc || 'Plataforma centralizada de autenticación y gestión de identidades corporativas.' }}
-          </p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Form Column -->
-    <div class="kc-split-form-container">
+  <div class="kc-auth-card">
+    <BrandPanel />
+    <div class="kc-auth-card-body">
       <form class="kc-split-form" @submit.prevent="onSubmit">
         
         <div class="kc-form-header">
@@ -129,7 +100,7 @@
 
         <!-- Back to login -->
         <div class="kc-back-link-wrapper">
-          <a @click.prevent="goBackToLogin" href="#" class="kc-back-link">
+          <a :href="urls.login || '/'" class="kc-back-link">
             <svg class="kc-arrow-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
             </svg>

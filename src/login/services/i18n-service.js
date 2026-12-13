@@ -19,7 +19,7 @@ export async function loadLocale(locale = 'es', resourcesPath = '') {
   const normalized = (locale || 'es').substring(0, 2).toLowerCase();
   const safeLocale = SUPPORTED_LOCALES.includes(normalized) ? normalized : 'es';
 
-  // Return cached if already loaded
+  // Return cached if already loaded in memory
   if (cachedLocale === safeLocale && cachedTexts) {
     return cachedTexts;
   }
@@ -27,6 +27,20 @@ export async function loadLocale(locale = 'es', resourcesPath = '') {
   // Build the full path
   const basePath = resourcesPath || '/resources';
   const url = `${basePath}/i18n/${safeLocale}.json`;
+  const storageKey = `kc_i18n_v3_${safeLocale}_${basePath}`;
+
+  // Return cached from sessionStorage for instant locale switches
+  try {
+    const stored = sessionStorage.getItem(storageKey);
+    if (stored) {
+      const parsed = JSON.parse(stored);
+      cachedTexts = parsed;
+      cachedLocale = safeLocale;
+      return parsed;
+    }
+  } catch {
+    // Ignore storage read/parse errors
+  }
 
   try {
     const response = await fetch(url);
@@ -40,6 +54,11 @@ export async function loadLocale(locale = 'es', resourcesPath = '') {
     // Cache the loaded locale
     cachedTexts = texts;
     cachedLocale = safeLocale;
+    try {
+      sessionStorage.setItem(storageKey, JSON.stringify(texts));
+    } catch {
+      // Ignore storage quota errors
+    }
     
     return texts;
   } catch (error) {

@@ -1,20 +1,27 @@
 {
   "brand": {
-    "pitchTitle": "Acceso Unificado & Seguro",
-    "pitchDesc": "Plataforma centralizada de autenticación y gestión de identidades corporativas.",
-    "trustText": "Protección de identidad y sesiones seguras"
+    "pitchTitle": "Acceso simple y seguro",
+    "pitchDesc": "Inicia sesión para continuar con tus aplicaciones y servicios desde un solo lugar.",
+    "trustText": "Autenticación protegida"
+  },
+  "common": {
+    "showPassword": "Ver contraseña",
+    "hidePassword": "Ocultar contraseña",
+    "loading": "Procesando..."
   },
   "pages": {
     "login": {
       "title": "Inicia sesión con tu cuenta",
       "subtitle": "Ingresa tus credenciales para acceder a tu cuenta",
       "usernameLabel": "Usuario o Correo",
-      "usernamePlaceholder": "nombre@empresa.com",
+      "usernamePlaceholder": "tu@correo.com",
       "passwordLabel": "Contraseña",
       "passwordPlaceholder": "••••••••",
       "forgotPassword": "¿Olvidaste tu contraseña?",
       "rememberMe": "Recordarme",
       "submitButton": "Iniciar sesión",
+      "socialDivider": "O continúa con",
+      "socialLoginPrefix": "Iniciar sesión con",
       "noAccount": "¿No tienes una cuenta?",
       "registerLink": "Regístrate"
     },
@@ -26,7 +33,7 @@
       "lastNameLabel": "Apellidos",
       "lastNamePlaceholder": "Pérez",
       "emailLabel": "Correo Electrónico",
-      "emailPlaceholder": "juan.perez@empresa.com",
+      "emailPlaceholder": "juan.perez@correo.com",
       "usernameLabel": "Nombre de usuario",
       "usernamePlaceholder": "juanperez",
       "passwordLabel": "Contraseña",
@@ -42,7 +49,7 @@
       "title": "Recuperar contraseña",
       "subtitle": "Ingresa tu usuario o correo electrónico registrado para recibir las instrucciones de restablecimiento.",
       "usernameLabel": "Usuario o Correo",
-      "usernamePlaceholder": "nombre@empresa.com",
+      "usernamePlaceholder": "tu@correo.com",
       "infoMessage": {
         "duplicateEmailsAllowed": "Ingresa tu nombre de usuario y te enviaremos instrucciones para restablecer tu contraseña.",
         "default": "Ingresa tu nombre de usuario o email y te enviaremos instrucciones para restablecer tu contraseña."
@@ -71,7 +78,7 @@
       "lastNameLabel": "Apellidos",
       "lastNamePlaceholder": "Pérez",
       "emailLabel": "Correo Electrónico",
-      "emailPlaceholder": "juan.perez@empresa.com",
+      "emailPlaceholder": "juan.perez@correo.com",
       "usernameLabel": "Nombre de usuario",
       "usernamePlaceholder": "juanperez",
       "submitButton": "Guardar y continuar",

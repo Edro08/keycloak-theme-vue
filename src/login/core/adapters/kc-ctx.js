@@ -146,6 +146,7 @@ export const useKeycloakContext = () => {
         config: {
             ...env,
             brand: i18nTexts?.brand || {},
+            common: i18nTexts?.common || {},
             pages: i18nTexts?.pages || {},
             i18nReady: i18nPromise
         }

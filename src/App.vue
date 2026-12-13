@@ -25,9 +25,43 @@
   import { useKeycloakContext } from "@/login/core/adapters/kc-ctx";
   import Header from "@/login/components/layout/Header.vue";
   import Footer from "@/login/components/layout/Footer.vue";
+  import NightSkyBackground from "@/login/components/layout/NightSkyBackground.vue";
 
   const { urls, config } = useKeycloakContext();
   const i18nLoaded = ref(false);
+  const transitionMode = ref(null); // 'locale' | 'flow' | null
+
+  try {
+    const mode = sessionStorage.getItem('kc-nav-transition')
+      || (sessionStorage.getItem('kc-locale-switch') === '1' ? 'locale' : null);
+    if (mode) {
+      transitionMode.value = mode;
+      sessionStorage.removeItem('kc-nav-transition');
+      sessionStorage.removeItem('kc-locale-switch');
+    }
+  } catch {
+    // Ignore storage access errors in restricted contexts
+  }
+
+  const handleCardNavigation = (e) => {
+    const link = e.target?.closest?.('a[href]');
+    if (!link) return;
+    // Ignore locale switcher (handled by Header.vue) and external/social IDP links
+    if (link.closest('.kc-locale-switcher') || link.classList.contains('kc-social-btn')) return;
+    const href = link.getAttribute('href') || '';
+    if (!href || link.target === '_blank') return;
+    if (href === '#' && !link.classList.contains('kc-back-link')) return;
+
+    const isBack = link.classList.contains('kc-back-link')
+      || href.includes('login-actions/restart')
+      || href.includes('login-actions/authenticate');
+
+    try {
+      sessionStorage.setItem('kc-nav-transition', isBack ? 'flow-back' : 'flow');
+    } catch {
+      // Ignore storage errors
+    }
+  };
 
   const pageId = window.kc_context?.pageId;
   const currentAction = urls.loginAction || '';
@@ -67,8 +101,18 @@
 
 <template>
   <main class="kc-main">
-    <Header/>
-    <template v-if="i18nLoaded">
+    <NightSkyBackground />
+    <div
+      v-if="i18nLoaded"
+      class="kc-card-shell"
+      :class="{
+        'is-locale-switch': transitionMode === 'locale',
+        'is-flow-switch': transitionMode === 'flow' || transitionMode === 'flow-back',
+        'is-flow-back': transitionMode === 'flow-back'
+      }"
+      @click="handleCardNavigation"
+    >
+      <Header/>
       <Login v-if="currentForm === 'login'" />
       <Register v-else-if="currentForm === 'register'" />
       <ResetPassword v-else-if="currentForm === 'reset-password'" />
@@ -92,7 +136,7 @@
       <DeviceVerifyUserCode v-else-if="currentForm === 'login-oauth2-device-verify-user-code' || currentForm === 'device-verify-user-code'" />
       <RequiredAction v-else-if="currentForm === 'info' || currentForm === 'required-action'" />
       <Error v-else />
-    </template>
+    </div>
     <Footer/>
   </main>
 </template>

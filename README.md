@@ -11,11 +11,12 @@ Tema de autenticación y autoservicio para **Keycloak**, construido con **Vue 3*
 
 ## ✨ Características Principales
 
-- **Design Tokens & Variables CSS:** Paleta de colores, componentes y variables CSS centralizadas en `theme.css` y `components.css`.
+- **Full OLED Dark Mode & Design Tokens:** Paleta OLED (`#000000` + tarjetas *glass* `#0b0b0f`), variables CSS centralizadas (`theme.css`, `components.css`) y micro-interacciones en CSS puro (`animations.css`) con soporte `prefers-reduced-motion`.
+- **Fondo Pixel Art Animado:** Cielo nocturno OLED en SVG/CSS puro (`NightSkyBackground.vue`) con estrellas centelleantes, cometas diagonales y luna creciente 16×16 compartido en todas las vistas.
 - **Cobertura Total (21 Pantallas):** Cubre el 100% de los flujos de autenticación, autoservicio, recuperación y autorización de Keycloak.
 - **Autenticación Moderna:** Soporte nativo para llaves físicas FIDO2, biometría (Windows Hello / Touch ID) mediante **WebAuthn / Passkeys**, y **Social Login con Google**.
 - **MFA y Respaldo:** Configuración de TOTP con códigos QR / llave manual y sistema de **Códigos de Respaldo 2FA (Backup Codes)** con descarga `.txt` y copiado rápido.
-- **Internacionalización Dinámica (i18n):** Traducciones en Español (`es`) e Inglés (`en`) editables en caliente sin necesidad de recompilar Vite.
+- **Internacionalización Dinámica (i18n):** Traducciones en Español (`es`) e Inglés (`en`) editables en caliente sin necesidad de recompilar Vite, con selector `ES / EN` integrado en la tarjeta y caché en `sessionStorage`.
 - **Arquitectura Limpia:** Separación estricta entre vistas (`pages/`), componentes atómicos (`components/ui/`), layout (`components/layout/`) y adaptadores del contexto Keycloak (`kc-ctx.js`).
 - **Build Reproducible:** Compilación y despliegue agnóstico mediante Docker y Node 24.
 
@@ -25,7 +26,7 @@ Tema de autenticación y autoservicio para **Keycloak**, construido con **Vue 3*
 
 | Categoría | Plantilla Keycloak | Componente Vue | Descripción |
 | :--- | :--- | :--- | :--- |
-| **Inicio de Sesión** | `login.ftl` | `Login.vue` | Formulario Split-Screen con soporte Google IDP y remember-me |
+| **Inicio de Sesión** | `login.ftl` | `Login.vue` | Tarjeta OLED Glass flotante sobre cielo pixelado con soporte Google IDP y remember-me |
 | **Registro** | `register.ftl` | `Register.vue` | Alta de usuarios con validaciones de contraseña y términos |
 | **Recuperación** | `login-reset-password.ftl` | `ResetPassword.vue` | Solicitud de restablecimiento vía correo electrónico |
 | **Actualización** | `login-update-password.ftl` | `UpdatePassword.vue` | Cambio forzado o voluntario con medidores de seguridad |

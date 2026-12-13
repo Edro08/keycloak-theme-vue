@@ -4,12 +4,12 @@
   import InputField from "@/login/components/ui/InputField.vue";
   import InputPassword from "@/login/components/ui/InputPassword.vue";
   import Button from "@/login/components/ui/Button.vue";
+  import BrandPanel from "@/login/components/layout/BrandPanel.vue";
   import { useFormSubmit } from "@/login/core/adapters/form-submit";
 
   const { realm, urls, message, config, register } = useKeycloakContext();
   const { submitKCForm } = useFormSubmit();
 
-  const brand = config.brand || {};
   const texts = config.pages?.register || {};
 
   const firstName = ref(register.firstName || '');
@@ -61,37 +61,10 @@
 </script>
 
 <template>
-  <div class="kc-split-card">
-    
-    <!-- Brand / Hero Column -->
-    <div class="kc-split-brand">
-      <div class="kc-brand-glow-1"></div>
-      <div class="kc-brand-glow-2"></div>
-
-      <div class="kc-brand-content">
-        <!-- Logo & App Name -->
-        <div class="kc-brand-header">
-          <div class="kc-brand-badge">
-            <svg class="kc-brand-svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-            </svg>
-          </div>
-          <span class="kc-brand-title">{{ realm.name || 'dev' }}</span>
-        </div>
-
-        <!-- Headline & Description -->
-        <div class="kc-brand-pitch">
-          <h2 class="kc-brand-pitch-title">{{ brand.pitchTitle || 'Crea tu cuenta corporativa' }}</h2>
-          <p class="kc-brand-pitch-desc">
-            {{ brand.pitchDesc || 'Accede a todos los servicios de la organización con una sola identidad protegida.' }}
-          </p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Register Form Column -->
-    <div class="kc-split-form-container">
-      <form class="kc-split-form kc-split-form-lg" @submit.prevent="onSubmit">
+  <div class="kc-auth-card">
+    <BrandPanel />
+    <div class="kc-auth-card-body">
+      <form class="kc-split-form" @submit.prevent="onSubmit">
         
         <!-- Header -->
         <div class="kc-form-header">

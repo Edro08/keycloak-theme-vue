@@ -13,3 +13,6 @@
 @import "./forms/compact.css";
 @import "./forms/totp.css";
 @import "./forms/standard.css";
+
+/* 4. Corporate Motion & Micro-interactions */
+@import "./animations.css";
